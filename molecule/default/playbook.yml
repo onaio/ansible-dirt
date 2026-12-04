@@ -18,3 +18,9 @@
     - name: Run the role
       ansible.builtin.include_role:
         name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"
+      vars:
+        dirt_port: 3100
+        dirt_pgsql_password: "p@ss/w:rd"
+        dirt_postgres_statement_timeout: 0
+        dirt_trust_proxy: [loopback]
+        dirt_rate_max: 600

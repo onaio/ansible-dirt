@@ -17,6 +17,7 @@ dirt_apt_dependencies:
   - libprotobuf-c-dev
 
 dirt_version: "0.6.3"
+# A list, or one comma-separated string; "*" allows any origin
 dirt_cors_whitelist: ["http://localhost:3000", "https://ona.io", "https://preview.ona.io", "https://stage.ona.io"]
 dirt_git_url: "https://github.com/onaio/dirt-simple-postgis-http-api.git"
 dirt_onadata_url: "https://stage-api.ona.io"
@@ -40,8 +41,31 @@ dirt_pgsql_user: "onadata"
 dirt_pgsql_password: "onadata"
 dirt_pgsql_host: "192.168.100.229"
 dirt_pgsql_port: 5432
-dirt_db_url: "postgres://{{ dirt_pgsql_user }}:{{ dirt_pgsql_password }}@{{ dirt_pgsql_host }}/{{ dirt_pgsql_db }}"
+dirt_db_url: >-
+  postgres://{{ dirt_pgsql_user | urlencode | replace('/', '%2F') }}:{{ dirt_pgsql_password | urlencode | replace('/', '%2F') }}@{{
+  dirt_pgsql_host }}:{{ dirt_pgsql_port }}/{{ dirt_pgsql_db }}
 dirt_cache_timeout: 3600
+
+# Dirt's own defaults. Settings left empty are not written to .env.
+dirt_server_host: "0.0.0.0"
+# Set to 0 behind PgBouncer in transaction pooling mode, which refuses
+# statement_timeout as a startup parameter
+dirt_postgres_statement_timeout: 60000
+dirt_postgres_connection_timeout: 30000
+# Per pm2 process; pm2 runs one process per CPU
+dirt_postgres_pool_max: 10
+dirt_ssl_root_cert: ""
+dirt_ssl_root_cert_path: ""
+# Proxy addresses, subnets, loopback, linklocal or uniquelocal, as a list or
+# a comma-separated string. Any other value stops Dirt from starting.
+dirt_trust_proxy: ""
+# Requests per minute per caller; the rate limiter is off when empty
+dirt_rate_max: ""
+# private, public or no-cache
+dirt_cache_privacy: "private"
+dirt_cache_server_expires_in: ""
+# true, or one of fatal, error, warn, info, debug, trace, silent
+dirt_server_logger: ""
 
 dirt_nvm_node_version: "v22.23.4"
 dirt_nvm_install_path: "{{ dirt_system_user_home }}/.nvm"

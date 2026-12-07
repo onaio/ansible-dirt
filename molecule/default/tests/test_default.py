@@ -44,6 +44,7 @@ def test_dirt_answers_on_its_port(host):
 
 
 DIRT_VERSION = '0.6.4'
+NODE_BIN = '/home/dirt/.nvm/versions/node/v22.23.5/bin'
 DIRT_GIT_URL = 'https://github.com/onaio/dirt-simple-postgis-http-api.git'
 
 
@@ -57,7 +58,7 @@ def test_pm2_service_is_running(host):
 def test_dirt_runs_under_pm2(host):
     processes = host.check_output(
         'sudo -u dirt env HOME=/home/dirt '
-        '/home/dirt/.nvm/versions/node/v22.23.5/bin/pm2 jlist'
+        f'PATH={NODE_BIN}:/usr/bin:/bin pm2 jlist'
     )
 
     assert '"name":"dirt"' in processes

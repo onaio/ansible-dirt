@@ -18,6 +18,14 @@ def test_hosts_file(host):
 DIRT_ENV = '/home/dirt/app/.env'
 
 
+def test_env_is_readable_only_by_dirt(host):
+    f = host.file(DIRT_ENV)
+
+    assert f.user == 'dirt'
+    assert f.group == 'dirt'
+    assert f.mode == 0o600
+
+
 def test_env_holds_dirt_settings(host):
     env = host.file(DIRT_ENV).content_string.splitlines()
 

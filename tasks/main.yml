@@ -50,7 +50,7 @@
   args:
     chdir: "{{ dirt_checkout_path }}"
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
 
 - name: Copy dirt server index.js to config directory
   become: true

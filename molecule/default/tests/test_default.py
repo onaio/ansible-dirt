@@ -41,3 +41,41 @@ def test_dirt_answers_on_its_port(host):
 
     assert response.endswith('healthy')
     assert 'access-control-allow-origin: https://ona.io' in response.lower()
+
+
+DIRT_VERSION = '0.6.4'
+NODE_BIN = '/home/dirt/.nvm/versions/node/v22.23.5/bin'
+DIRT_GIT_URL = 'https://github.com/onaio/dirt-simple-postgis-http-api.git'
+
+
+def test_pm2_service_is_running(host):
+    service = host.service('pm2-dirt')
+
+    assert service.is_enabled
+    assert service.is_running
+
+
+def test_dirt_runs_under_pm2(host):
+    processes = host.check_output(
+        'sudo -u dirt env HOME=/home/dirt '
+        f'PATH={NODE_BIN}:/usr/bin:/bin pm2 jlist'
+    )
+
+    assert '"name":"dirt"' in processes
+    assert '"status":"online"' in processes
+
+
+def test_deployed_checkout_is_the_default_version(host):
+    app = host.file('/home/dirt/app')
+    checkout = f'/home/dirt/app-versioned/{DIRT_VERSION}'
+
+    assert app.is_symlink
+    assert app.linked_to == checkout
+
+    git = f'git -c safe.directory={checkout} -C {checkout}'
+    deployed = host.check_output(f'{git} rev-parse HEAD')
+    tagged = host.check_output(
+        f'git ls-remote {DIRT_GIT_URL} refs/tags/{DIRT_VERSION}'
+    ).split()[0]
+
+    assert deployed == tagged

@@ -62,6 +62,26 @@
     group: "{{ dirt_system_group }}"
     mode: "0600"
 
+- name: Find the .env files of earlier Dirt versions
+  become: true
+  ansible.builtin.find:
+    paths: "{{ dirt_versioned_path }}"
+    patterns: ".env"
+    hidden: true
+    depth: 2
+  register: dirt_versioned_env_files
+
+- name: Make the .env files of earlier Dirt versions readable only by the dirt user
+  become: true
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    owner: "{{ dirt_system_user }}"
+    group: "{{ dirt_system_group }}"
+    mode: "0600"
+  loop: "{{ dirt_versioned_env_files.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+
 - name: Make the new codebase current
   become: true
   become_user: "{{ dirt_system_user }}"

@@ -26,6 +26,13 @@ def test_env_is_readable_only_by_dirt(host):
     assert f.mode == 0o600
 
 
+def test_earlier_version_env_is_readable_only_by_dirt(host):
+    env = host.file('/home/dirt/app-versioned/0.0.1/.env')
+    assert env.exists
+    assert env.mode == 0o600
+    assert env.user == 'dirt'
+
+
 def test_env_holds_dirt_settings(host):
     env = host.file(DIRT_ENV).content_string.splitlines()
 

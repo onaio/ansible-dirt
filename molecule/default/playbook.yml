@@ -14,6 +14,21 @@
       ansible.builtin.apt:
         name: git
         state: present
+    - name: Create the directory of an earlier Dirt version
+      become: true
+      become_user: root
+      ansible.builtin.file:
+        path: /home/dirt/app-versioned/0.0.1
+        state: directory
+        mode: "0755"
+    - name: Leave a world-readable .env from an earlier Dirt version
+      become: true
+      become_user: root
+      ansible.builtin.copy:
+        content: "PGPASSWORD=old\n"
+        dest: /home/dirt/app-versioned/0.0.1/.env
+        mode: "0644"
+        force: false
   tasks:
     - name: Run the role
       ansible.builtin.include_role:

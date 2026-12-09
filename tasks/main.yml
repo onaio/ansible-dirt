@@ -47,10 +47,12 @@
   become_user: "{{ dirt_system_user }}"
   ansible.builtin.command: "{{ dirt_nvm_npm_path }} install"
   changed_when: true
+  # Check mode does not download the release, so its directory does not exist.
+  when: not ansible_check_mode
   args:
     chdir: "{{ dirt_checkout_path }}"
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
 
 - name: Copy dirt server index.js to config directory
   become: true

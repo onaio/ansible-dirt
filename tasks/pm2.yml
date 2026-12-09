@@ -8,7 +8,7 @@
     executable: "{{ dirt_nvm_npm_path }}"
     version: "{{ dirt_nvm_pm2_version }}"
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
 
 - name: Delete specific pm2 process
   become: true
@@ -17,7 +17,7 @@
   changed_when: true
   failed_when: false
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
     HOME: "{{ dirt_system_user_home }}"
   notify:
     - "Reload pm2"
@@ -30,7 +30,7 @@
   args:
     chdir: "{{ dirt_codebase_path }}"
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
     HOME: "{{ dirt_system_user_home }}"
   notify:
     - "Reload pm2"
@@ -41,7 +41,7 @@
   ansible.builtin.command: "{{ dirt_nvm_pm2_path }} save"
   changed_when: true
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
     HOME: "{{ dirt_system_user_home }}"
   notify:
     - "Reload pm2"
@@ -52,7 +52,7 @@
   ansible.builtin.command: "{{ dirt_nvm_pm2_path }} unstartup {{ dirt_init_system }} -u {{ dirt_system_user }}"
   changed_when: true
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
   failed_when: false
   notify:
     - "Reload pm2"
@@ -64,7 +64,7 @@
   ansible.builtin.command: "{{ dirt_nvm_pm2_path }} kill"
   changed_when: true
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
 
 - name: Generate an PM2 init service file
   become: true
@@ -73,7 +73,7 @@
     -u {{ dirt_system_user }} --hp {{ dirt_system_user_home }}
   changed_when: true
   environment:
-    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_env.PATH }}"
+    PATH: "{{ dirt_nvm_node_dir }}/bin:{{ ansible_facts['env']['PATH'] }}"
   notify:
     - "Reload pm2"
 

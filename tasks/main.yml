@@ -47,6 +47,8 @@
   become_user: "{{ dirt_system_user }}"
   ansible.builtin.command: "{{ dirt_nvm_npm_path }} install"
   changed_when: true
+  # Check mode does not download the release, so its directory does not exist.
+  when: not ansible_check_mode
   args:
     chdir: "{{ dirt_checkout_path }}"
   environment:
